@@ -35,6 +35,19 @@
 
 
 
+        <!-- Medium Articles Modal Styles -->
+        <style>
+            .medium-articles-trigger { cursor: pointer; transition: box-shadow .3s, transform .3s; }
+            .medium-articles-trigger:hover, .medium-articles-trigger:focus { box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
+            .medium-articles-hint { display: block; font-size: .75rem; color: var(--primary); opacity: .8; }
+            #mediumArticlesModal .modal-content { border: 1px solid var(--secondary); }
+            #mediumArticlesModal .medium-article-item { background: var(--dark); color: var(--light); border-color: var(--secondary); padding: 1rem 1.25rem; transition: background .3s, color .3s; }
+            #mediumArticlesModal .medium-article-item:hover, #mediumArticlesModal .medium-article-item:focus { background: var(--secondary); color: var(--primary); }
+            #mediumArticlesModal .medium-article-title { font-weight: 500; }
+            #mediumArticlesModal .medium-article-date { color: #9fb0c0; }
+            #mediumArticlesModal .medium-article-icon { color: var(--primary); opacity: .7; }
+            #mediumArticlesModal .medium-article-item:hover .medium-article-icon { opacity: 1; }
+        </style>
     </head>
 
     <body>
@@ -135,12 +148,13 @@
                                 </div>
                             </div>
                             <div class="col-md-4 col-lg-6 col-xl-4">
-                                <div class="d-flex bg-secondary p-4">
+                                <div class="d-flex bg-secondary p-4 medium-articles-trigger" role="button" tabindex="0" data-toggle="modal" data-target="#mediumArticlesModal" aria-haspopup="dialog" aria-controls="mediumArticlesModal" title="Click to view my Medium articles">
                                     <h1 class="flex-shrink-0 display-5 text-primary mb-0" data-toggle="counter-up">8</h1>
                                     <p class="flex-shrink-0 display-5 text-primary mb-0" >+</p>
                                     <div class="ps-3">
                                         <p class="mb-0">Tech</p>
                                         <h5 class="mb-0">Articles</h5>
+                                        <small class="medium-articles-hint"><i class="fa-brands fa-medium me-1"></i>Click to view</small>
                                     </div>
                                 </div>
                             </div>
@@ -1131,6 +1145,83 @@ resilience, and maintainability of financial systems in production.
             </div>
         </div>
 
+
+        <!-- Medium Articles Modal Start (opened from the Tech Articles card) -->
+        <div class="modal fade" id="mediumArticlesModal" tabindex="-1" role="dialog" aria-labelledby="mediumArticlesModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
+                <div class="modal-content bg-dark text-light">
+                    <div class="modal-header bg-secondary border-0 align-items-center">
+                        <h5 class="modal-title text-light mb-0" id="mediumArticlesModalLabel"><i class="fa-brands fa-medium text-primary me-2"></i>Tech Articles on Medium <span class="badge badge-primary ms-2">8</span></h5>
+                        <button type="button" class="btn-close btn-close-white" data-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/master-asyncio-in-python-with-real-world-problems-part-1-9baaacece796" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master Asyncio in Python with Real-World Problems — Part 1</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Oct 2, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/master-asyncio-in-python-with-real-world-problems-part-2-29853bed40e6" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master Asyncio in Python with Real-World Problems — Part 2</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Oct 2, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/master-multiprocessing-in-python-with-real-world-problems-part-2-ae43be593e6d" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master MultiProcessing in Python with Real World Problems — Part 2</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Aug 9, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/mastering-multiprocessing-in-python-with-real-world-problems-3c000d07f7f0" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master MultiProcessing in Python with Real World Problems — Part 1</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Aug 9, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/master-threading-in-python-with-real-world-problems-part-2-e1bc90a265f4" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master Threading in Python with Real World problems — Part 2</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>May 11, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/master-threading-in-python-with-real-world-problems-0c1444749d69" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Master Threading in Python with Real World Problems — Part 1</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>May 11, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/design-your-own-beautiful-wedding-invites-thatll-wow-your-guests-no-tech-skills-needed-098650974922" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Design your own Beautiful Wedding Invites That’ll Wow Your Guests — No Tech Skills Needed*</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Apr 13, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action medium-article-item d-flex justify-content-between align-items-center" href="https://medium.com/@CodeExplorer/swap-shift-sort-a-novel-sorting-algorithm-db5df358b7a3" target="_blank" rel="noopener noreferrer">
+                                <span class="pe-3">
+                                    <span class="medium-article-title d-block">Swap-Shift Sort — A Novel Sorting Algorithm</span>
+                                    <small class="medium-article-date"><i class="far fa-calendar-alt me-1"></i>Mar 28, 2025</small>
+                                </span>
+                                <i class="fas fa-external-link-alt medium-article-icon" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-secondary border-0 justify-content-between">
+                        <a class="btn btn-primary btn-sm" href="https://medium.com/@CodeExplorer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-medium me-1"></i>View all on Medium</a>
+                        <button type="button" class="btn btn-outline-light btn-sm" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Medium Articles Modal End -->
 
         <!-- Back to Top -->
         <a href="#" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
