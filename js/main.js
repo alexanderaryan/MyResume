@@ -16,6 +16,19 @@
     new WOW().init();
 
 
+    // Dynamic counts (set before Counter-Up reads them)
+    var now = new Date();
+    $('[data-count="years"]').text(now.getFullYear() - 2014 - (now.getMonth() < 1 ? 1 : 0));
+    $('[data-count="languages"]').text($('#langCollapse li').length);
+    var books = 0;
+    $('.book-toggle').each(function () {
+        var count = $('#' + $(this).data('target') + ' li').length;
+        $(this).find('h1').text(count);
+        books += count;
+    });
+    $('[data-count="books"]').text(books);
+
+
     // Facts counter
     $('[data-toggle="counter-up"]').counterUp({
         delay: 10,
